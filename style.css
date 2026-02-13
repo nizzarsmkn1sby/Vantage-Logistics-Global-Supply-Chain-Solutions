@@ -12,14 +12,24 @@
   --glass: rgba(255, 255, 255, 0.9);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+section {
+    overflow: hidden;
 }
 
 body {
@@ -27,7 +37,6 @@ body {
   line-height: 1.6;
   color: var(--text-dark);
   background-color: var(--white);
-  overflow-x: hidden;
 }
 
 h1,
@@ -156,6 +165,12 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
 .logo {
@@ -676,7 +691,7 @@ footer {
 }
 
 .mobile-nav-links li {
-    margin: 20px 0;
+    margin: 15px 0;
 }
 
 .mobile-nav-links a {
@@ -727,8 +742,18 @@ footer {
     display: block;
     cursor: pointer;
   }
-  .header {
-      padding: 15px 0;
+  header {
+    padding: 15px 0;
+  }
+  .nav-cta .btn {
+      display: none;
+  }
+  .logo {
+      font-size: 20px;
+  }
+  .logo .v {
+      width: 30px;
+      height: 30px;
   }
   .grid-stats {
     grid-template-columns: repeat(2, 1fr);
