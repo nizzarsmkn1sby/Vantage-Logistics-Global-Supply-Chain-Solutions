@@ -16,41 +16,51 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Mobile Menu Toggle (Simplified for demonstration)
+  // Mobile Menu Logic
   const mobileBtn = document.querySelector(".mobile-menu-btn");
-  if (mobileBtn) {
+  const closeBtn = document.querySelector(".close-menu");
+  const mobileOverlay = document.querySelector(".mobile-menu-overlay");
+  const mobileLinks = document.querySelectorAll(".mobile-nav-links a");
+
+  if (mobileBtn && mobileOverlay) {
     mobileBtn.addEventListener("click", () => {
-      alert(
-        "Mobile menu navigation would open here. In a full implementation, this would trigger a slide-out overlay.",
-      );
+      mobileOverlay.classList.add("active");
+      document.body.style.overflow = "hidden"; // Prevent scrolling
     });
   }
 
+  if (closeBtn && mobileOverlay) {
+    closeBtn.addEventListener("click", () => {
+      mobileOverlay.classList.remove("active");
+      document.body.style.overflow = "auto";
+    });
+  }
+
+  mobileLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      mobileOverlay.classList.remove("active");
+      document.body.style.overflow = "auto";
+    });
+  });
+
   // Payment Form Submission Simulation
-  const paymentBtn = document.querySelector(".payment-form-card button");
-  if (paymentBtn) {
-    paymentBtn.addEventListener("click", (e) => {
+  const invoiceForm = document.getElementById("invoiceForm");
+  if (invoiceForm) {
+    invoiceForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const invoice = document.querySelector(
-        'input[placeholder="INV-2023-XXXX"]',
-      ).value;
-      const amount = document.querySelector('input[placeholder="0.00"]').value;
+      const paymentBtn = invoiceForm.querySelector("button[type='submit']");
+      const invoice = invoiceForm.querySelector('input[placeholder="INV-2023-XXXX"]').value;
 
-      if (!invoice || !amount) {
-        alert("Please fill in both the invoice number and amount.");
-        return;
-      }
-
-      paymentBtn.innerHTML =
-        '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+      paymentBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
       paymentBtn.disabled = true;
 
       setTimeout(() => {
         alert(
-          `Payment successful! Receipt for Invoice ${invoice} has been sent to your email.`,
+          `Pembayaran berhasil! Tanda terima untuk Faktur ${invoice} telah dikirim ke email Anda.`,
         );
-        paymentBtn.innerHTML = "Pay Securely Now";
+        paymentBtn.innerHTML = "Bayar Aman Sekarang";
         paymentBtn.disabled = false;
+        invoiceForm.reset();
       }, 2000);
     });
   }
@@ -59,36 +69,50 @@ document.addEventListener("DOMContentLoaded", () => {
   const trackingBtn = document.querySelector(".tracking-input-group button");
   if (trackingBtn) {
     trackingBtn.addEventListener("click", () => {
-      const trackingId = document.querySelector(
-        ".tracking-input-group input",
-      ).value;
+      const trackingId = document.querySelector(".tracking-input-group input").value;
       if (trackingId.trim() === "") {
-        alert("Please enter a valid tracking ID.");
+        alert("Silakan masukkan nomor pelacakan yang valid.");
         return;
       }
-      alert(
-        `Searching for shipment: ${trackingId}... (In a real app, this would query a database)`,
-      );
+      trackingBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mencari...';
+      trackingBtn.disabled = true;
+
+      setTimeout(() => {
+        alert(`Mencari kiriman: ${trackingId}... (Dalam aplikasi nyata, ini akan menghubungkan ke database)`);
+        trackingBtn.innerHTML = "Lacak Sekarang";
+        trackingBtn.disabled = false;
+      }, 1500);
     });
   }
 
-  // Counter Animation Logic (Basic)
+  // Counter Animation Logic
   const stats = document.querySelectorAll(".stat-item h3");
   const animateStats = () => {
     stats.forEach((stat) => {
-      const target = parseInt(stat.innerText);
-      if (isNaN(target)) return;
+      const text = stat.innerText;
+      const hasPlus = text.includes("+");
+      const hasJt = text.includes("jt");
+      const hasRb = text.includes("rb");
+      
+      let targetValue = parseFloat(text.replace(/[+jt rb]/g, ""));
+      if (isNaN(targetValue)) return;
 
       let current = 0;
-      const increment = target / 50;
+      const duration = 2000; // 2 seconds
+      const steps = 50;
+      const increment = targetValue / steps;
+      const stepTime = duration / steps;
+
       const updateCount = () => {
-        if (current < target) {
+        if (current < targetValue) {
           current += increment;
-          stat.innerText =
-            Math.ceil(current) + (stat.innerText.includes("+") ? "+" : "");
-          setTimeout(updateCount, 20);
+          let displayNumber = Math.ceil(current);
+          let displaySuffix = (hasJt ? "jt" : (hasRb ? "rb" : "")) + (hasPlus ? "+" : "");
+          stat.innerText = displayNumber + displaySuffix;
+          setTimeout(updateCount, stepTime);
         } else {
-          stat.innerText = target + (stat.innerText.includes("+") ? "+" : "");
+            let displaySuffix = (hasJt ? "jt" : (hasRb ? "rb" : "")) + (hasPlus ? "+" : "");
+            stat.innerText = targetValue + displaySuffix;
         }
       };
       updateCount();
